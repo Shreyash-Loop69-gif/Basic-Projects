@@ -2,6 +2,7 @@ import colorama
 from colorama import Fore, Back, Style,init
 import phonenumbers
 from phonenumbers import geocoder, carrier, timezone
+from datetime import datetime
 
 
 
@@ -91,41 +92,6 @@ def add_book():
 
         f.write(f"{book_id} , {book_name} , {book_quantity} , {book_author} \n ")
 
-
-def register_user():
-   try: 
-       with open ("User_data.txt","r")as f:
-        user_data=f.readlines()
-   except FileNotFoundError:
-        user_data = []
-   
-        print("x")
-   
-
-   print(Fore.GREEN+"---Welcome To Registration Portal---")
-   print()
-   user_name=input("Enter Your Name : ").lower()
-   mobile_num=input("Enter Your Mobile Num : ")
-   if mobile_num.isdigit():
-        if len(mobile_num)==10:
-            print( Fore.CYAN+ f"+91{mobile_num}")
-        else:
-            print( Fore.RED+ "Type Valid 10 Digits Number")
-   else:
-        print("Number Contains Digits Only")
-   user_id = sum(1 for i in user_data if i.strip()) + 1  
-
-   with open("User_data.txt", "a") as f:
-        f.write(f"{user_id} , {user_name} , +91{mobile_num}\n")
-
-   print(Fore.GREEN + "User Registered Successfully!")
-   print(Fore.CYAN + f"User ID : {user_id}")  
-
-
-
-
-
-
 def search_book(param):
     book_data = read_book()
 
@@ -153,9 +119,98 @@ def search_book(param):
 
         print(Fore.RED + "Book Not Found")
 
+def register_user():
+    try:
+        with open("User_data.txt", "r") as f:
+            user_data = f.readlines()
+    except FileNotFoundError:
+        user_data = []
+
+    print(Fore.GREEN + "---Welcome To Registration Portal---")
+    print()
+
+    user_name = input("Enter Your Name : ").lower()
+    mobile_num = input("Enter Your Mobile Num : ")
+
+    if mobile_num.isdigit():
+        if len(mobile_num) == 10:
+
+            user_id = sum(1 for i in user_data if i.strip()) + 1
+
+            try:
+                with open("User_data.txt", "a") as f:
+                    f.write(f"{user_id}, {user_name}, +91{mobile_num}\n")
+
+                print(Fore.GREEN + "User Registered Successfully!")
+                print(Fore.CYAN + f"User ID : {user_id}")
+                print(Fore.CYAN + f"User Mobile Num : {Fore.RED}+91{mobile_num}")
+
+            except Exception as e:
+                print("Error:", e)
+
+        else:
+            print(Fore.RED + "Type Valid 10 Digits Number")
+
+    else:
+        print(Fore.RED + "Number Contains Digits Only")
+
+
+def read_user():
+    try:
+        with open("User_data.txt", "r") as f:
+            user_data = f.readlines()
+        return user_data
+
+    except FileNotFoundError:
+        return []
 
 
 
+def issue_book():
+
+    user_data = read_user()
+
+    user_id = input("Enter Your User Id : ")
+
+    found = False
+
+    for i in user_data:
+
+        data = i.strip().split(",")
+
+        if user_id == data[0].strip():
+
+            print(Fore.CYAN + "User Name :", data[1])
+            print(Fore.CYAN + "User ID :", data[0])
+
+            found = True
+            break
+
+    if not found:
+        print(Fore.RED + "Register Yourself For Process")
+        return
+
+    x = input("Enter a Book Id or Book Name : ")
+
+    book_details = search_book(x)
+
+    if book_details is None:
+        return
+
+    quantity = input("Enter Your Quantity : ")
+    book_data=read_book()
+    for i in book_data:
+     i = i.replace("\n", "")
+     i = i.split(",")
+     if int(quantity)>int(i[2]):
+            print(Fore.RED + "Not Avliable Quantity")
+     else:
+         print(
+        Fore.CYAN +
+        f"For the User - {user_id}, book - {book_details[1]} "
+        f"has been issued on - {datetime.now().strftime('%d-%m-%Y')}"
+    )
+  
     
 
 
@@ -183,7 +238,7 @@ if __name__=="__main__":
      
      register_user()
    elif choice=="5":
-         pass
+         issue_book()
    elif choice=="6":
          print(Fore.RED +"THANKS FOR USING " )
          break
