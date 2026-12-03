@@ -202,14 +202,22 @@ def issue_book():
     for i in book_data:
      i = i.replace("\n", "")
      i = i.split(",")
-     if int(quantity)>int(i[2]):
-            print(Fore.RED + "Not Avliable Quantity")
-     else:
+     
+     
+     if i[0].strip() == str(book_details[0]).strip():
+        if int(quantity)>int(i[2]):
+            print(Fore.RED +"Not Avliable Quantity")
+        else:
+
          print(
         Fore.CYAN +
-        f"For the User - {user_id}, book - {book_details[1]} "
-        f"has been issued on - {datetime.now().strftime('%d-%m-%Y')}"
-    )
+        f"For the User : {user_id}, book : {book_details[1]} "
+        f"has been issued on : {datetime.now().strftime('%d-%m-%Y')}"  
+          f"  Time : {datetime.now().strftime('%I:%M %p')}) "
+    )    
+         with open("Book_Data.txt", "a") as f:
+          f.write(str( ['Shreysh']) + "\n")    # print(f"Avliable Book : {int(i[2])-int(quantity)}")
+
   
     
 
