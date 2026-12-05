@@ -3,6 +3,7 @@ from colorama import Fore, Back, Style,init
 import phonenumbers
 from phonenumbers import geocoder, carrier, timezone
 from datetime import datetime
+import requests
 
 
 
@@ -51,6 +52,45 @@ def view_book():
             print(Fore.CYAN + f"Book Id : {i[0]} Book Name : {i[1]} Book_Quantity : {i[2]} Book Author : {i[3]}")
 
 
+
+def fetch_author(book_name):
+
+    url = "https://openlibrary.org/search.json"
+
+    params = {
+        "title": book_name,
+        "limit": 5
+    }
+
+    try:
+        response = requests.get(url, params=params, timeout=10)
+
+        if response.status_code == 200:
+
+            book_data = response.json()
+
+            if book_data["docs"]:
+
+                for i in book_data["docs"]:
+
+                    authors = i.get("author_name", [])
+
+                    if authors:
+                        print(Fore.GREEN + "Book Found!")
+                        return authors[0]
+
+            print(Fore.RED + "Author Not Found")
+            return None
+
+        else:
+            print(Fore.RED + "API Error :", response.status_code)
+            return None
+
+    except requests.exceptions.RequestException:
+        print(Fore.RED + "Internet Connection Error")
+        return None
+
+
            
 
 def add_book():
@@ -72,9 +112,14 @@ def add_book():
                break
            else:'''
     error_message=Fore.RED+"  Invalid Quantity Enter  \n  Please Enter Valid Value "
-    book_author=input("Enter Book Author Name : ")
-    print(Fore.GREEN+ "Book ID :: " ,book_id )
+    book_author = fetch_author(book_name)
 
+    if book_author is None:
+     print(Fore.RED + "Please Enter Author Name Manually")
+     book_author = input("Enter Book Author Name : ")
+
+     print(Fore.GREEN + "Book Author : ", book_author)
+     print(Fore.GREEN + "Book ID :: ", book_id)
 
 
     while True:
@@ -107,6 +152,8 @@ def search_book(param):
 
             if len(i) < 4:
                 continue
+            
+            
 
             if param.isdigit():
                 if i[0].strip() == param:
@@ -198,32 +245,43 @@ def issue_book():
         return
 
     quantity = input("Enter Your Quantity : ")
-    book_data=read_book()
+    book_data = read_book()
+    updated_data = []
+
     for i in book_data:
-     i = i.replace("\n", "")
-     i = i.split(",")
-     
-     
-     if i[0].strip() == str(book_details[0]).strip():
-        if int(quantity)>int(i[2]):
-            print(Fore.RED +"Not Avliable Quantity")
-        else:
 
-         print(
-        Fore.CYAN +
-        f"For the User : {user_id}, book : {book_details[1]} "
-        f"has been issued on : {datetime.now().strftime('%d-%m-%Y')}"  
-          f"  Time : {datetime.now().strftime('%I:%M %p')}) "
-    )    
-         with open("Book_Data.txt", "a") as f:
-          f.write(str( ['Shreysh']) + "\n")    # print(f"Avliable Book : {int(i[2])-int(quantity)}")
+        if i.strip() == "":
+            continue
 
-  
-    
+        i = i.replace("\n", "")
+        i = i.split(",")
 
+        Book_Quantity = i[2].strip()
+        Book_Id = i[0].strip()
 
-        
-    
+        if Book_Id == str(book_details[0]).strip():
+
+            if int(quantity) > int(Book_Quantity):
+                print(Fore.RED + "Not Available Quantity")
+                return
+
+            else:
+
+                data = i
+                data[2] = str(int(Book_Quantity) - int(quantity))
+
+                print(
+                    Fore.CYAN +
+                    f"For the User : {user_id}, book : {book_details[1]} "
+                    f"has been issued on : {datetime.now().strftime('%d-%m-%Y')} "
+                    f"Time : {datetime.now().strftime('%I:%M %p')}"
+                )
+
+        updated_data.append(",".join(i) + "\n")
+
+    with open("Book_Data.txt", "w") as f:
+        f.writelines(updated_data)
+
 
 
 
