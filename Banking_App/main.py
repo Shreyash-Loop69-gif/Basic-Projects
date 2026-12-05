@@ -105,6 +105,7 @@ def create_account():
     wb.close()
 
     progress_bar(5)
+    print()
 
     Console.print("[bold yellow] Account Created Succesfully")
 
@@ -124,6 +125,7 @@ def login():
            progress_bar(5)
            Console.print("[bold green]LOGIN SUCCESSFULL [/bold green]")
            Console.print(f"Welcome [bold cyan] {user_name} [/bold cyan] ")
+           print()
            sub_menu(acc_nr)
 
 
@@ -133,6 +135,21 @@ def login():
 
            err_msg("User")
        wb.close()
+ 
+    
+
+#=========================================================
+# Check Balance 
+#=========================================================
+def check_bala(acc_nr):
+      wb=openpyxl.load_workbook(file_name)
+      sheet=wb.active
+      for row in sheet.iter_rows(min_row=2,values_only=True):
+        if (row[0]==acc_nr):
+            amount=row[7]
+
+            Console.print(f"[bold magenta] Your Amount Is : {amount} [bold magenta]")
+
 
 #==========================================================
 # SUB MENU 
@@ -146,10 +163,10 @@ def sub_menu(acc_nr):
         4. Transaction History
         5. Logout
         """)
-        choice = input("Enter Choice")
+        choice = input("Enter Choice : ")
 
         if choice == "1":
-            check_balance(acc_nr)
+            check_bala(acc_nr)
         elif choice == "2":
             dep_money(acc_nr)
         elif choice == "3":
