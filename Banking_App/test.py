@@ -4,7 +4,7 @@ console = Console()
 
 console.print("[bold violet] Avishkar Loves Girls ")'''
 
-from pyfiglet   import figlet_format
+'''from pyfiglet   import figlet_format
 
 print(figlet_format("AVISHKAR LOVES GIRLS"))
 
@@ -78,4 +78,19 @@ print(str(uuid.uuid4())[:8])
 def progress_bar(val=1):
     for step in track(val, description="Processing..."):
      time.sleep(0.01)
-progress_bar()
+progress_bar()'''
+
+
+
+from datetime import datetime
+
+now = datetime.now()
+# Convert datetime to string (strftime)
+formatted = now.strftime("%Y-%m-%d %H:%M:%S")  # e.g., "2026-12-04 16:30:00"
+
+# Parse string to datetime (strptime)
+parsed = datetime.strptime("2026-12-04", "%Y-%m-%d")
+
+
+print(parsed)
+print(formatted)
