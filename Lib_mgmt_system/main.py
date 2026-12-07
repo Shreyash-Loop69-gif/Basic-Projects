@@ -1,6 +1,7 @@
 import colorama 
 from colorama import Fore, Back, Style,init
 import phonenumbers
+import requests
 from phonenumbers import geocoder, carrier, timezone
 from datetime import datetime
 import requests
@@ -281,6 +282,10 @@ def issue_book():
 
     with open("Book_Data.txt", "w") as f:
         f.writelines(updated_data)
+
+
+
+        
 
 
 

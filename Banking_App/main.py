@@ -127,15 +127,13 @@ def login():
            Console.print(f"Welcome [bold cyan] {user_name} [/bold cyan] ")
            print()
            sub_menu(acc_nr)
-
-
            break
-       else:
+    else:
            progress_bar(5)
 
            err_msg("User")
-       wb.close()
- 
+           wb.close()
+  
     
 
 #=========================================================
@@ -148,7 +146,8 @@ def check_bala(acc_nr):
         if (row[0]==acc_nr):
             amount=row[7]
 
-            Console.print(f"[bold magenta] Your Amount Is : {amount} [bold magenta]")
+            Console.print(f"[bold magenta]Your Amount Is : {rupees}{amount} [bold magenta]")
+            print()
 
 
 #==========================================================
