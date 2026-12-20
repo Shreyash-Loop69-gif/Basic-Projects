@@ -1,0 +1,9 @@
+openpyxl
+rich
+pyfiglet
+termcolor
+getpass ++#
+pwinput
+time
+uuid
+datetime

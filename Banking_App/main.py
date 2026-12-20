@@ -123,8 +123,9 @@ def login():
        if (row[0])==acc_nr and (row[-1]==pinx):
            user_name=row[1]
            progress_bar(5)
-           Console.print("[bold green]LOGIN SUCCESSFULL [/bold green]")
-           Console.print(f"Welcome [bold cyan] {user_name} [/bold cyan] ")
+           print()
+           Console.print("\n[bold green]LOGIN SUCCESSFULL [/bold green]\n")
+           Console.print(f"\nWelcome [bold cyan] {user_name} [/bold cyan] \n ")
            print()
            sub_menu(acc_nr)
            break
