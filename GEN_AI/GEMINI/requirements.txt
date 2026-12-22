@@ -7,3 +7,5 @@ pwinput
 time
 uuid
 datetime
+streamlit
+goggle-gemini
